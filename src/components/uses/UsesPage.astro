@@ -4,11 +4,54 @@ import NextSteps from '../ui/NextSteps.astro';
 import Panel from '../ui/Panel.astro';
 import Prompt from '../ui/Prompt.astro';
 import { getResumeExpertiseSections } from '../../data/resume-tech-stack';
+import { getProductsSorted, type TechBadge } from '../../data/products-catalog';
 import { workbench } from '../../data/workbench';
 import { t, toLocale } from '../../i18n';
 
 const loc = toLocale(Astro.currentLocale);
-const stack = getResumeExpertiseSections();
+
+/** Which stack section a product badge belongs to. */
+const sectionOfSlug: Record<string, string> = {
+	typescript: 'frontend',
+	vuedotjs: 'frontend',
+	tailwindcss: 'frontend',
+	nuxt: 'frontend',
+	astro: 'frontend',
+	drizzle: 'databases',
+	cloudflareworkers: 'devops',
+	cloudflare: 'devops',
+	bun: 'devops',
+	googlegemini: 'architecture',
+};
+
+const shipped = getProductsSorted().flatMap((product) => product.tech);
+
+for (const badge of shipped) {
+	if (!sectionOfSlug[badge.slug ?? '']) {
+		throw new Error(`uses stack: map "${badge.label}" to a section in sectionOfSlug`);
+	}
+}
+
+// `nuxt` is both Nuxt 4 and Nuxt UI, so those two labels must stay apart.
+const keyOf = (badge: TechBadge) =>
+	badge.slug === 'nuxt' ? `nuxt:${badge.label}` : (badge.slug ?? badge.label);
+
+const seen = new Set<string>();
+const unique = (badges: TechBadge[]) =>
+	badges.filter((badge) => {
+		const key = keyOf(badge);
+		if (seen.has(key)) return false;
+		seen.add(key);
+		return true;
+	});
+
+const stack = getResumeExpertiseSections().map((section) => ({
+	...section,
+	tech: unique([
+		...section.tech,
+		...shipped.filter((badge) => sectionOfSlug[badge.slug ?? ''] === section.id),
+	]),
+}));
 ---
 
 <div class="space-y-12">
@@ -19,43 +62,64 @@ const stack = getResumeExpertiseSections();
 		</Prompt>
 	</Panel>
 
-	{
-		workbench.map((group) => (
-			<section>
-				<h2 class="font-mono text-xs uppercase text-muted">{group.heading[loc]}</h2>
-				<ul class="mt-3 border-t border-line">
-					{group.items.map((item) => (
-						<li class="flex flex-col gap-1 border-b border-line px-2 py-4 sm:flex-row sm:gap-4">
-							<span class="shrink-0 font-mono text-sm text-ink sm:w-48">
-								{item.url ? (
-									<a
-										href={item.url}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="transition-colors duration-150 hover:text-accent"
-									>
-										{item.name}
-										<span aria-hidden="true"> ↗</span>
-									</a>
-								) : (
-									item.name
-								)}
-							</span>
-							<span class="flex-1 text-sm leading-relaxed text-muted">{item.note[loc]}</span>
-						</li>
-					))}
-				</ul>
-			</section>
-		))
-	}
+	<div class="grid gap-y-10 lg:grid-cols-3 lg:gap-0 lg:divide-x lg:divide-line">
+		{
+			workbench.map((group) => (
+				<section aria-labelledby={`uses-${group.id}`} class="lg:px-6 lg:first:pl-0 lg:last:pr-0">
+					<div class="flex items-baseline justify-between gap-3 border-b border-line pb-2.5">
+						<h2 id={`uses-${group.id}`} class="text-base font-semibold tracking-tight text-ink">
+							{group.heading[loc]}
+						</h2>
+						<span class="shrink-0 font-mono text-xs text-muted" aria-hidden="true">
+							[{group.id}] {group.items.length}
+						</span>
+					</div>
+					<ul>
+						{group.items.map((item) => (
+							<li class="border-b border-line py-3">
+								<p class="font-mono text-sm text-ink">
+									{item.url ? (
+										<a
+											href={item.url}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="group/uses inline-flex items-baseline gap-1 transition-colors duration-150 hover:text-accent"
+										>
+											{item.name}
+											<span
+												aria-hidden="true"
+												class="text-muted transition-colors duration-150 group-hover/uses:text-accent"
+											>
+												↗
+											</span>
+										</a>
+									) : (
+										item.name
+									)}
+								</p>
+								<p class="mt-1 text-sm leading-relaxed text-muted">{item.note[loc]}</p>
+							</li>
+						))}
+					</ul>
+				</section>
+			))
+		}
+	</div>
 
-	<section>
-		<h2 class="font-mono text-xs uppercase text-muted">{t(loc, 'uses.stackHeading')}</h2>
-		<dl class="mt-3 border-t border-line">
+	<section aria-labelledby="uses-stack">
+		<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line pb-2.5">
+			<h2 id="uses-stack" class="text-base font-semibold tracking-tight text-ink">
+				{t(loc, 'uses.stackHeading')}
+			</h2>
+			<p class="font-mono text-xs text-muted" aria-hidden="true">
+				<span class="font-semibold text-accent">$</span> cat stack.json
+			</p>
+		</div>
+		<dl>
 			{
 				stack.map((section) => (
-					<div class="grid gap-2 border-b border-line py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
-						<dt class="font-mono text-sm text-ink">{section.heading[loc]}</dt>
+					<div class="grid gap-1.5 border-b border-line py-3 sm:grid-cols-[12rem_1fr] sm:items-baseline sm:gap-6">
+						<dt class="text-sm font-medium text-ink">{section.heading[loc]}</dt>
 						<dd>
 							<TechStackRow items={section.tech} />
 						</dd>
