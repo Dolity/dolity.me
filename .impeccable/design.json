@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T08:26:00.000Z",
+  "title": "Design System: Dolity",
+  "extensions": {
+    "colorMeta": {
+      "cobalt-accent": {
+        "role": "primary",
+        "displayName": "Cobalt Accent",
+        "canonical": "#1e48c7",
+        "tonalRamp": ["#0a1742", "#11286e", "#17379a", "#1e48c7", "#3d66e0", "#5b8cff", "#93b4ff", "#dce7ff"]
+      },
+      "cobalt-ink": {
+        "role": "primary",
+        "displayName": "Cobalt Ink",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#061024", "#1b2740", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#ffffff"]
+      },
+      "slate-ground": {
+        "role": "neutral",
+        "displayName": "Slate Ground",
+        "canonical": "#f1f4f9",
+        "tonalRamp": ["#070b14", "#111a2c", "#24314a", "#4b5973", "#7e8aa3", "#b4bfd1", "#dde4ef", "#f1f4f9"]
+      },
+      "paper-surface": {
+        "role": "neutral",
+        "displayName": "Paper Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#0d1526", "#18243d", "#2c3b59", "#526280", "#8290ab", "#b6c0d4", "#e3e8f0", "#ffffff"]
+      },
+      "tint-surface": {
+        "role": "neutral",
+        "displayName": "Tint Surface",
+        "canonical": "#e8edf5",
+        "tonalRamp": ["#121d33", "#1e2e4d", "#33466b", "#596b8c", "#8897b3", "#b8c3d6", "#d6dfec", "#e8edf5"]
+      },
+      "terminal-ink": {
+        "role": "neutral",
+        "displayName": "Terminal Ink",
+        "canonical": "#0d1420",
+        "tonalRamp": ["#0d1420", "#1a2538", "#2d3b54", "#4d5c75", "#76849c", "#a3aec2", "#cdd4e0", "#dce4f2"]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#5a6577",
+        "tonalRamp": ["#1c2129", "#303845", "#455061", "#5a6577", "#748094", "#929eb0", "#b8c1cf", "#e1e6ed"]
+      },
+      "hairline-border": {
+        "role": "neutral",
+        "displayName": "Hairline Border",
+        "canonical": "#d3dae6",
+        "tonalRamp": ["#1b2740", "#2d3e5e", "#46597d", "#667899", "#8b9ab5", "#b0bccf", "#d3dae6", "#edf1f7"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Top-level page h1 headings paired beneath a $ command prompt."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Major section h2 headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sub-section h3 headings and entry titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Bilingual Thai/English prose constrained to 68ch with 1.75 line-height."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Machine voice: $ prompts, Panel title bars, Row metadata, and key hints."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel-ambient",
+        "value": "0 1px 2px rgb(13 20 32 / 0.06), 0 8px 24px -12px rgb(13 20 32 / 0.18)",
+        "purpose": "Subtle elevation applied solely to terminal Panel window containers."
+      }
+    ],
+    "motion": [
+      {
+        "name": "interactive-fast",
+        "value": "150ms ease",
+        "purpose": "Default color, border, and transform transition for buttons, rows, and nav links."
+      },
+      {
+        "name": "boot-in",
+        "value": "0.42s cubic-bezier(0.2, 0.7, 0.3, 1)",
+        "purpose": "Single staggered hero entrance on initial home load (110ms per line via --i)."
+      },
+      {
+        "name": "caret-blink",
+        "value": "1.05s steps(1) infinite",
+        "purpose": "Terminal block cursor blink on the single active caret glyph."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Single accented call-to-action per view.",
+      "html": "<a href=\"#\" class=\"ds-btn-primary\">ดูเรซูเม่</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; border-radius: 6px; border: 1px solid var(--accent, #1e48c7); background: var(--accent, #1e48c7); color: var(--accent-ink, #ffffff); padding: 8px 14px; font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: opacity 150ms ease; } .ds-btn-primary:hover { opacity: 0.9; } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent, #1e48c7); outline-offset: 2px; border-radius: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action or external link with mono arrow indicator.",
+      "html": "<a href=\"#\" class=\"ds-btn-ghost\">ดูงานที่ทำ <span class=\"ds-btn-ext\" aria-hidden=\"true\">↗</span></a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; border-radius: 6px; border: 1px solid var(--line, #d3dae6); background: var(--surface, #ffffff); color: var(--ink, #0d1420); padding: 8px 14px; font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: border-color 150ms ease, color 150ms ease; } .ds-btn-ghost:hover { border-color: var(--accent, #1e48c7); color: var(--accent, #1e48c7); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--accent, #1e48c7); outline-offset: 2px; border-radius: 2px; } .ds-btn-ext { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; opacity: 0.7; }"
+    },
+    {
+      "name": "Terminal Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Terminal window container with mono title bar and three window dots.",
+      "html": "<section class=\"ds-panel\"><div class=\"ds-panel-bar\"><span class=\"ds-panel-dots\" aria-hidden=\"true\"><span></span><span></span><span></span></span><span class=\"ds-panel-label\">~/dolity.me</span></div><div class=\"ds-panel-body\">Terminal window content</div></section>",
+      "css": ".ds-panel { overflow: hidden; border-radius: 8px; border: 1px solid var(--line, #d3dae6); background: var(--surface, #ffffff); color: var(--ink, #0d1420); box-shadow: var(--shadow, 0 1px 2px rgb(13 20 32 / 0.06), 0 8px 24px -12px rgb(13 20 32 / 0.18)); } .ds-panel-bar { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line, #d3dae6); background: var(--surface-2, #e8edf5); padding: 8px 12px; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--muted, #5a6577); } .ds-panel-dots { display: flex; gap: 6px; } .ds-panel-dots span { width: 8px; height: 8px; border-radius: 9999px; background: var(--line, #d3dae6); } .ds-panel-body { padding: 20px; font-size: 0.9375rem; }"
+    },
+    {
+      "name": "Directory Row",
+      "kind": "custom",
+      "refersTo": "row-item",
+      "description": "Navigable directory listing line with mono arrow and metadata.",
+      "html": "<a href=\"#\" class=\"ds-row\"><span class=\"ds-row-cmd\"><span class=\"ds-row-arrow\" aria-hidden=\"true\">▸</span><span class=\"ds-row-name\">yorbo</span></span><span class=\"ds-row-main\"><span class=\"ds-row-title\">Yorbo — short links &amp; QR</span><span class=\"ds-row-desc\">URL shortener on Cloudflare Workers</span></span><span class=\"ds-row-meta\">shorturl.dolity.me ↗</span></a>",
+      "css": ".ds-row { display: flex; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--line, #d3dae6); padding: 16px 8px; text-decoration: none; transition: background-color 150ms ease; } .ds-row:hover { background: var(--surface-2, #e8edf5); } .ds-row-cmd { display: flex; align-items: baseline; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 0.875rem; color: var(--accent, #1e48c7); flex-shrink: 0; } .ds-row-arrow { transition: transform 150ms ease; } .ds-row:hover .ds-row-arrow { transform: translateX(2px); } .ds-row-name { color: var(--ink, #0d1420); } .ds-row-main { flex: 1; min-width: 0; } .ds-row-title { display: block; font-weight: 500; color: var(--ink, #0d1420); } .ds-row-desc { display: block; margin-top: 2px; font-size: 0.875rem; color: var(--muted, #5a6577); } .ds-row-meta { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--muted, #5a6577); flex-shrink: 0; }"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Header navigation item with data-active state.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-link\" data-active>หน้าแรก</a><a href=\"#\" class=\"ds-nav-link\">เรซูเม่</a><a href=\"#\" class=\"ds-nav-link\">ผลงาน</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 4px; } .ds-nav-link { border-radius: 6px; padding: 6px 10px; font-size: 0.875rem; line-height: 1.25rem; color: var(--muted, #5a6577); text-decoration: none; transition: color 150ms ease; } .ds-nav-link:hover { color: var(--ink, #0d1420); } .ds-nav-link[data-active] { color: var(--ink, #0d1420); font-weight: 500; }"
+    },
+    {
+      "name": "Terminal Prompt",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Machine-voice command line paired with a section heading.",
+      "html": "<div class=\"ds-prompt\"><p class=\"ds-prompt-line\">whoami</p><h2 class=\"ds-prompt-heading\">จักรกฤษณ์ ฝ่ายจำปา (โดโด้)</h2></div>",
+      "css": ".ds-prompt { display: flex; flex-direction: column; gap: 8px; } .ds-prompt-line { display: flex; align-items: baseline; gap: 8px; margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 0.875rem; color: var(--muted, #5a6577); } .ds-prompt-line::before { content: '$'; color: var(--accent, #1e48c7); font-weight: 600; } .ds-prompt-heading { margin: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.025em; color: var(--ink, #0d1420); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Blue-Phosphor Terminal",
+    "overview": "Dolity uses a Classic Terminal Blue visual system grounded in the cobalt \"D\" brand mark rather than stereotypical acid-green-on-black terminal tropes. It pairs crisp, high-contrast light and dark modes with a deliberate two-voice structure: a machine voice in monospace for commands, paths, and navigation symbols, and a human voice in Thai and English for prose and headings.\n\nThe system is minimal and speed-focused. Surfaces rely on 1px hairline borders and restrained tonal shifts instead of decorative gradients or heavy elevation, while interactions respond in 150ms. Motion is strictly rationed to a single staggered entrance on the home hero and one blinking block cursor, preserving immediate scanability for recruiters and paper-ready fidelity for the resume.",
+    "keyCharacteristics": [
+      "Two-Voice Vernacular: Machine metadata ($, ▸, ↗, ⌘K, paths, dates) is strictly monospace and untranslated; human prose uses IBM Plex Sans Thai.",
+      "Dual-Mode Terminal Polarity: Cool slate-paper light mode (#f1f4f9) by default, paired with a deep midnight-blue dark mode (#070b14).",
+      "Fast, Minimal Interactions: 150ms color and border transitions with zero decorative blur blobs or ambient clutter.",
+      "Print-Native Resume Parity: High-contrast black-on-white @media print overrides built into the core token layer."
+    ],
+    "rules": [
+      {
+        "name": "The One-Accent Rule",
+        "body": "Cobalt Accent is the only chromatic color in the system; reserve it for the single primary CTA per view, focus rings, and machine-voice indicators ($, ▸, ▊) so every interactive signal reads unmistakably.",
+        "section": "colors"
+      },
+      {
+        "name": "The Print Polarity Override Rule",
+        "body": "Print styles must re-declare all palette tokens on both :root and :root[data-theme] to #000000 ink on #ffffff paper so dark-mode visitors never print pale grey text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Voice Separation Rule",
+        "body": "Never render Thai prose in IBM Plex Mono (which lacks Thai glyphs) and never translate $ command prompts; mono is reserved exclusively for machine syntax, paths, domains, dates, and directional glyphs (▸, ↗, ⌘K).",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline-First Rule",
+        "body": "Use 1px borders and --surface-2 tonal shifts to define interactive boundaries; never stack drop shadows on nested elements inside a Panel.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep all Panel labels, $ prompts, ▸ indicators, and ↗ external markers in IBM Plex Mono without translating command strings.",
+      "Do limit each view to one primary Cobalt Accent button and use ghost buttons for all secondary actions.",
+      "Do preserve 150ms transition timing and disable all non-essential motion under @media (prefers-reduced-motion: reduce).",
+      "Do mark non-printable UI chrome with data-print=\"hide\" and resume entries with data-print=\"keep\"."
+    ],
+    "donts": [
+      "Don't use @apply inside component <style> blocks; write plain CSS referencing global custom properties (--bg, --surface, --accent).",
+      "Don't add decorative gradient blobs, neon glows, or rounded card grids where Panel and Row directory listings belong.",
+      "Don't render Thai copy in IBM Plex Mono or use transition:persist on SiteHeader (which would freeze the previous locale's labels)."
+    ]
+  }
+}
