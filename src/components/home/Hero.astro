@@ -8,6 +8,7 @@ import { Image } from 'astro:assets';
 import Button from '../ui/Button.astro';
 import Panel from '../ui/Panel.astro';
 import { PROFILE_PHOTO_SRC } from '../../constants/site-assets';
+import { CONTACT_EMAIL } from '../../constants/social';
 import { hrefForLocale, t, toLocale } from '../../i18n';
 
 const loc = toLocale(Astro.currentLocale);
@@ -69,7 +70,7 @@ const sysRows = [
 					loading="eager"
 				/>
 				<div class="min-w-0">
-					<p class="truncate font-mono text-sm font-medium text-ink">dodo@dolity.me</p>
+					<p class="truncate font-mono text-sm font-medium text-ink">{CONTACT_EMAIL}</p>
 					<p class="mt-0.5 flex items-center gap-1.5 font-mono text-xs text-muted">
 						<span class="status-dot size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
 						<span class="truncate">{t(loc, 'home.sysStatus')}</span>

@@ -175,7 +175,7 @@ const th = {
 	'footer.pages': 'หน้าในเว็บ',
 	'footer.products': 'ผลงาน',
 	'footer.elsewhere': 'ที่อื่น',
-	'footer.builtWith': 'สร้างด้วย Astro · โฮสต์บน Cloudflare',
+	'footer.builtWith': '© จักรกฤษณ์ ฝ่ายจำปา · dolity.me',
 	'footer.external': 'เปิดในแท็บใหม่',
 } as const;
 
@@ -329,7 +329,7 @@ const en: Record<keyof typeof th, string> = {
 	'footer.pages': 'Pages',
 	'footer.products': 'Work',
 	'footer.elsewhere': 'Elsewhere',
-	'footer.builtWith': 'Built with Astro · hosted on Cloudflare',
+	'footer.builtWith': '© Jakkrit Faijampa · dolity.me',
 	'footer.external': 'opens in a new tab',
 };
 
