@@ -73,7 +73,11 @@ const th = {
 	'home.pitch': 'ทำระบบหลังบ้านให้ไม่ล่ม และทำเว็บให้คนใช้แล้วไม่ต้องคิดเยอะ',
 	'home.ctaResume': 'ดูเรซูเม่',
 	'home.ctaProducts': 'ดูงานที่ทำ',
+	'home.ctaPalette': 'เปิดเมนูเร็ว',
 	'home.productsLead': 'ทุกตัวเปิดใช้จริงอยู่ กดเข้าไปลองได้เลย ไม่ต้องสมัครอะไร',
+	'home.sysBase': 'ขอนแก่น, ไทย',
+	'home.sysFocus': 'Backend · Full-Stack',
+	'home.sysStatus': 'ออนไลน์ · พร้อมคุยงาน',
 
 	// Shared "where to next" band
 	'next.title': 'ไปต่อที่ไหนดี',
@@ -230,7 +234,11 @@ const en: Record<keyof typeof th, string> = {
 	'home.pitch': 'I build backends that stay up, and interfaces that need no explaining.',
 	'home.ctaResume': 'Read the resume',
 	'home.ctaProducts': 'See the work',
+	'home.ctaPalette': 'Quick jump',
 	'home.productsLead': 'All of these are live right now. Click in and try them — no sign-up.',
+	'home.sysBase': 'Khon Kaen, TH',
+	'home.sysFocus': 'Backend · Full-Stack',
+	'home.sysStatus': 'online · open to chat',
 
 	'next.title': 'Where to next',
 

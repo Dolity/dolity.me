@@ -161,8 +161,22 @@ body {
 /* The one orchestrated moment: the home hero states itself once, on load.
    Staggered via --i on each line. No JS, no library. */
 .boot > * {
-	animation: boot-in 0.42s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
-	animation-delay: calc(var(--i, 0) * 110ms);
+	animation: boot-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+	animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+.status-dot {
+	animation: status-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.4;
+	}
 }
 
 @keyframes boot-in {
@@ -240,6 +254,10 @@ body {
 	}
 
 	.boot > * {
+		animation: none;
+	}
+
+	.status-dot {
 		animation: none;
 	}
 }

@@ -2,11 +2,10 @@
 /**
  * `ls ./products` — the live apps as a directory listing.
  *
- * Reads the catalog rather than restating it: the old version hardcoded all
- * four products in markup that had already drifted from the data.
+ * Reads the catalog rather than restating it, pairing each row with its
+ * product mark and top tech tags so the home page carries real proof at a glance.
  */
 import Prompt from '../ui/Prompt.astro';
-import Row from '../ui/Row.astro';
 import { getProductsSorted } from '../../data/products-catalog';
 import { hrefForLocale, t, toLocale } from '../../i18n';
 
@@ -14,20 +13,67 @@ const loc = toLocale(Astro.currentLocale);
 const products = getProductsSorted();
 ---
 
-<Prompt cmd={t(loc, 'cmd.products')} heading={t(loc, 'products.heading')} id="products">
-	<p class="prose-measure pt-1 text-sm text-muted">{t(loc, 'home.productsLead')}</p>
-</Prompt>
+<section data-ga-section="products">
+	<Prompt cmd={t(loc, 'cmd.products')} heading={t(loc, 'products.heading')} id="products">
+		<p class="prose-measure pt-1 text-sm text-muted">{t(loc, 'home.productsLead')}</p>
+	</Prompt>
 
-<div class="mt-5 border-t border-line">
-	{
-		products.map((p) => (
-			<Row
-				href={hrefForLocale(loc, `products/${p.slug}`)}
-				name={p.id}
-				title={p.title[loc]}
-				desc={p.summary[loc]}
-				meta={p.prodUrl ? new URL(p.prodUrl).hostname : undefined}
-			/>
-		))
-	}
-</div>
+	<div class="mt-5 border-t border-line">
+		{
+			products.map((p) => (
+				<a
+					href={hrefForLocale(loc, `products/${p.slug}`)}
+					class="group/row flex flex-col gap-3 border-b border-line px-2 py-5 transition-colors duration-150 hover:bg-surface-2 sm:flex-row sm:items-start sm:gap-4"
+					data-ga-event="select_content"
+					data-ga-params={JSON.stringify({
+						content_type: 'product_detail',
+						content_id: p.slug,
+						link_location: 'home_products',
+					})}
+				>
+					<div class="flex shrink-0 items-center gap-3 sm:w-40">
+						{p.logoSrc && (
+							<span class="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-md border border-line bg-surface-2 p-1 transition-colors duration-150 group-hover/row:border-accent">
+								<img src={p.logoSrc} alt="" width="24" height="24" class="size-full object-contain" />
+							</span>
+						)}
+						<span class="flex items-baseline gap-1.5 font-mono text-sm text-accent">
+							<span
+								class="transition-transform duration-150 group-hover/row:translate-x-0.5"
+								aria-hidden="true"
+							>
+								▸
+							</span>
+							<span class="text-ink">{p.id}</span>
+						</span>
+					</div>
+
+					<div class="min-w-0 flex-1 space-y-2">
+						<div>
+							<span class="block font-medium text-ink transition-colors duration-150 group-hover/row:text-accent">
+								{p.title[loc]}
+							</span>
+							<span class="mt-0.5 block text-sm leading-relaxed text-muted">
+								{p.summary[loc]}
+							</span>
+						</div>
+
+						<div class="flex flex-wrap gap-1.5">
+							{p.tech.slice(0, 4).map((tech) => (
+								<span class="rounded-md border border-line bg-surface px-2 py-0.5 font-mono text-xs text-muted">
+									{tech.label}
+								</span>
+							))}
+						</div>
+					</div>
+
+					{p.prodUrl && (
+						<span class="shrink-0 font-mono text-xs text-muted tabular-nums sm:pt-0.5">
+							{new URL(p.prodUrl).hostname}
+						</span>
+					)}
+				</a>
+			))
+		}
+	</div>
+</section>
