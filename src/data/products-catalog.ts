@@ -30,6 +30,8 @@ export type ProductCatalogItem = {
 	summary: Record<Locale, string>;
 	highlights: Record<Locale, string[]>;
 	tech: TechBadge[];
+	/** How many leading `tech` entries the home directory row shows. */
+	homeTechCount?: number;
 };
 
 const catalog: ProductCatalogItem[] = [
@@ -62,22 +64,16 @@ const catalog: ProductCatalogItem[] = [
 				'Built on Nuxt 4, Vue 3.5, Drizzle ORM, Cloudflare Workers, tested with Vitest & Playwright.',
 			],
 		},
+		homeTechCount: 5,
 		tech: [
 			{ slug: 'nuxt', label: 'Nuxt 4' },
 			{ slug: 'vuedotjs', label: 'Vue 3' },
 			{ slug: 'typescript', label: 'TypeScript' },
 			{ slug: 'tailwindcss', label: 'Tailwind CSS' },
-			{ slug: 'pinia', label: 'Pinia / Colada' },
-			{ slug: 'betterauth', label: 'Better Auth' },
+			{ slug: 'cloudflareworkers', label: 'Cloudflare Workers' },
+			{ slug: 'bun', label: 'Bun' },
 			{ slug: 'drizzle', label: 'Drizzle ORM' },
-			{ slug: 'cloudflare', label: 'Cloudflare' },
 			{ slug: 'googlegemini', label: 'Gemini (@google/genai)' },
-			{ slug: 'zod', label: 'Zod 4' },
-			{ slug: 'vitest', label: 'Vitest' },
-			{ label: 'Playwright' },
-			{ label: 'Web Push' },
-			{ label: 'uqr' },
-			{ label: 'Takumi OG' },
 		],
 	},
 	{
@@ -109,12 +105,16 @@ const catalog: ProductCatalogItem[] = [
 				'Phone, Line QR, and Facebook contact points.',
 			],
 		},
+		homeTechCount: 6,
 		tech: [
 			{ slug: 'nuxt', label: 'Nuxt 4' },
 			{ slug: 'vuedotjs', label: 'Vue.js' },
 			{ slug: 'typescript', label: 'TypeScript' },
 			{ slug: 'tailwindcss', label: 'Tailwind CSS' },
-			{ label: 'Nuxt UI' },
+			{ slug: 'nuxt', label: 'Nuxt UI' },
+			{ slug: 'cloudflareworkers', label: 'Cloudflare Workers' },
+			{ slug: 'cloudflare', label: 'Cloudflare' },
+			{ slug: 'bun', label: 'Bun' },
 		],
 	},
 	{
@@ -146,10 +146,12 @@ const catalog: ProductCatalogItem[] = [
 				'Every page prerendered and served from the Cloudflare edge.',
 			],
 		},
+		homeTechCount: 4,
 		tech: [
 			{ slug: 'astro', label: 'Astro' },
-			{ slug: 'tailwindcss', label: 'Tailwind CSS' },
 			{ slug: 'typescript', label: 'TypeScript' },
+			{ slug: 'tailwindcss', label: 'Tailwind CSS' },
+			{ slug: 'cloudflareworkers', label: 'Cloudflare Workers' },
 			{ slug: 'cloudflare', label: 'Cloudflare' },
 			{ slug: 'bun', label: 'Bun' },
 		],

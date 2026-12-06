@@ -31,10 +31,10 @@ const sections: ResumeExpertiseSection[] = [
 		tech: [
 			{ slug: 'redis', label: 'Redis' },
 			{ slug: 'socketdotio', label: 'WebSockets (Socket.IO)' },
-			{ label: 'Webhooks' },
-			{ label: 'Bee-Queue' },
-			{ label: 'cron' },
-			{ label: 'Payment / KYC' },
+			{ slug: 'webhooks', label: 'Webhooks' },
+			{ slug: 'queue', label: 'Bee-Queue' },
+			{ slug: 'cron', label: 'cron' },
+			{ slug: 'payments', label: 'Payment / KYC' },
 		],
 	},
 	{
@@ -42,10 +42,10 @@ const sections: ResumeExpertiseSection[] = [
 		heading: { th: 'Frontend', en: 'Frontend' },
 		tech: [
 			{ slug: 'vuedotjs', label: 'Vue.js' },
-			{ label: 'Vuex' },
 			{ slug: 'react', label: 'React' },
 			{ slug: 'tailwindcss', label: 'Tailwind CSS' },
 			{ slug: 'bootstrap', label: 'Bootstrap' },
+			{ slug: 'vuex', label: 'Vuex' },
 		],
 	},
 	{
@@ -70,7 +70,7 @@ const sections: ResumeExpertiseSection[] = [
 			{ slug: 'kubernetes', label: 'Kubernetes' },
 			{ slug: 'linux', label: 'Linux' },
 			{ slug: 'git', label: 'Git' },
-			{ label: 'Prompt & agents' },
+			{ slug: 'agents', label: 'Agentic' },
 		],
 	},
 	{

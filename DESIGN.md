@@ -107,7 +107,7 @@ A restrained Classic Terminal Blue palette built on cool neutral surfaces and a 
 - **Hairline Border** (`#d3dae6` light / `#1b2740` dark): `1px` structural dividers on `Panel`, `Row` bottom borders, `Button` outlines, and window control dots.
 
 ### Named Rules
-**The One-Accent Rule.** Cobalt Accent is the only chromatic color in the system; reserve it for the single primary CTA per view, focus rings, and machine-voice indicators (`$`, `▸`, `▊`) so every interactive signal reads unmistakably.
+**The One-Accent Rule.** Cobalt Accent is the only chromatic color in the system; reserve it for the single primary CTA per view, focus rings, and machine-voice indicators (`$`, `▸`, `▊`) so every interactive signal reads unmistakably. The one documented exception is tech-stack badges, whose tint comes from their own brand mark (see Tech Badges).
 **The Print Polarity Override Rule.** Print styles must re-declare all palette tokens on both `:root` and `:root[data-theme]` to `#000000` ink on `#ffffff` paper so dark-mode visitors never print pale grey text.
 
 ## Typography
@@ -169,6 +169,13 @@ Every component is built for instant `150ms` state feedback and zero decorative 
 ### Navigation
 - **Style:** Sticky top bar (`56px` height) with `6px` rounded links (`6px 10px` padding, `14px` text) in Muted Ink (`--muted`).
 - **Active State:** Controlled via a `data-active` attribute (never JS class toggling) that switches text to Terminal Ink (`--ink`) with medium weight.
+
+### Tech Badges
+- **Style:** `12px` medium label with a `13px` SVG mark in `6px` rounded, `1px` border, `--surface-2` base (`px-2 py-0.5`).
+- **Mark:** Brand badges use their Simple Icons mark; concept badges with no brand (Webhooks, cron, Payment/KYC, Web Push, uqr…) use a Heroicons 24/solid mark. Every badge carries a mark — the mono `·` is fallback only.
+- **Order:** Badge rows group related tools, roughly framework → language → styling → platform/edge → state/data → testing → integrations, so related badges stay adjacent.
+- **Brand tint:** Chromatic marks mix their own `--badge-c` into the surface (`12%` background, `42%` border, `45%` label, `76%` mark in light mode; mark and label brighten in dark mode). Monochrome marks (Better Auth, Bun, Express) inherit `--ink` instead of a brand hue.
+- **Hover:** Lifts `1px`, deepens the brand tint and border, scales the mark `1.12×`, and adds a soft offset shadow (`150ms`); suppressed under `prefers-reduced-motion`.
 
 ### Signature Components
 - **Prompt (`$ <command>`):** Mono command line prefixed with a Cobalt Accent `$` above a heading, acting as the section's semantic label rather than decorative eyebrow text.

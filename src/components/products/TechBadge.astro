@@ -1,13 +1,12 @@
 ---
 /**
- * A tech name with its brand mark.
+ * A tech name with its mark and brand-tinted surface.
  *
- * The mark is inlined from `TECH_ICONS` at build time — no third-party request
- * and no client JS, which is why this doesn't go back to cdn.simpleicons.org.
- * Badges with no icon (Recharts, next-intl, cron…) keep the mono `·` bullet.
- * The mark is monochrome so it reads as part of the label in both themes.
+ * Brand marks and hex colors are inlined from `TECH_ICONS` / `TECH_COLORS` at
+ * build time — no third-party request and no client JS. Badges with no slug
+ * keep the mono `·` bullet as a last resort.
  */
-import { TECH_ICONS } from '../../data/tech-icons';
+import { TECH_COLORS, TECH_ICONS } from '../../data/tech-icons';
 import type { TechIconSlug } from '../../data/tech-icons';
 
 interface Props {
@@ -16,30 +15,164 @@ interface Props {
 }
 
 const { label, slug } = Astro.props;
-const path = slug ? TECH_ICONS[slug] : undefined;
+const icon = slug ? TECH_ICONS[slug] : undefined;
+const brandColor = slug ? TECH_COLORS[slug] : undefined;
 ---
 
 <span
-	class="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface-2 px-2 py-0.5 text-xs text-muted"
+	class:list={[
+		'tech-badge inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-xs font-medium select-none',
+		brandColor && 'tech-badge--branded',
+	]}
+	style={brandColor ? `--badge-c: ${brandColor}` : undefined}
 	title={label}
 >
 	{
-		path ? (
+		icon ? (
 			<svg
 				viewBox="0 0 24 24"
-				width="12"
-				height="12"
+				width="13"
+				height="13"
 				fill="currentColor"
 				aria-hidden="true"
-				class="shrink-0"
+				class="tech-badge__icon shrink-0"
 			>
-				<path d={path} />
+				{icon.paths.map((p) => (
+					<path
+						d={p.d}
+						fill-rule={p.evenodd ? 'evenodd' : undefined}
+						clip-rule={p.evenodd ? 'evenodd' : undefined}
+					/>
+				))}
 			</svg>
 		) : (
-			<span class="font-mono" aria-hidden="true">
+			<span class="tech-badge__dot font-mono" aria-hidden="true">
 				·
 			</span>
 		)
 	}
 	<span>{label}</span>
 </span>
+
+<style>
+	.tech-badge {
+		background: var(--surface-2);
+		border-color: var(--line);
+		color: color-mix(in srgb, var(--ink) 80%, var(--muted));
+		transition:
+			transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+			background-color 150ms ease,
+			border-color 150ms ease,
+			color 150ms ease,
+			box-shadow 150ms ease;
+	}
+
+	.tech-badge__icon {
+		color: var(--ink);
+		transition:
+			transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+			color 150ms ease;
+	}
+
+	.tech-badge__dot {
+		color: var(--muted);
+		transition: color 150ms ease;
+	}
+
+	.tech-badge:hover {
+		transform: translateY(-1px);
+		background: color-mix(in srgb, var(--accent) 10%, var(--surface-2));
+		border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+		color: var(--ink);
+		box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--accent) 28%, transparent);
+	}
+
+	.tech-badge:hover .tech-badge__icon {
+		transform: scale(1.12);
+	}
+
+	.tech-badge:hover .tech-badge__dot {
+		color: var(--accent);
+	}
+
+	.tech-badge--branded {
+		background: color-mix(in srgb, var(--badge-c) 12%, var(--surface));
+		border-color: color-mix(in srgb, var(--badge-c) 42%, var(--line));
+		color: color-mix(in srgb, var(--badge-c) 45%, var(--ink));
+	}
+
+	.tech-badge--branded .tech-badge__icon {
+		color: color-mix(in srgb, var(--badge-c) 76%, var(--ink));
+	}
+
+	.tech-badge--branded:hover {
+		background: color-mix(in srgb, var(--badge-c) 20%, var(--surface));
+		border-color: color-mix(in srgb, var(--badge-c) 82%, var(--line));
+		color: color-mix(in srgb, var(--badge-c) 35%, var(--ink));
+		box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--badge-c) 38%, transparent);
+	}
+
+	.tech-badge--branded:hover .tech-badge__icon {
+		color: color-mix(in srgb, var(--badge-c) 86%, var(--ink));
+	}
+
+	:global(:root[data-theme='dark']) .tech-badge--branded {
+		background: color-mix(in srgb, var(--badge-c) 12%, var(--surface-2));
+		border-color: color-mix(in srgb, var(--badge-c) 42%, var(--line));
+		color: color-mix(in srgb, var(--badge-c) 38%, var(--ink));
+	}
+
+	:global(:root[data-theme='dark']) .tech-badge--branded .tech-badge__icon {
+		color: color-mix(in srgb, var(--badge-c) 88%, white);
+	}
+
+	:global(:root[data-theme='dark']) .tech-badge--branded:hover {
+		background: color-mix(in srgb, var(--badge-c) 22%, var(--surface-2));
+		border-color: color-mix(in srgb, var(--badge-c) 82%, var(--line));
+		color: #ffffff;
+		box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--badge-c) 48%, transparent);
+	}
+
+	:global(:root[data-theme='dark']) .tech-badge--branded:hover .tech-badge__icon {
+		color: color-mix(in srgb, var(--badge-c) 96%, white);
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:global(:root:not([data-theme='light'])) .tech-badge--branded {
+			background: color-mix(in srgb, var(--badge-c) 12%, var(--surface-2));
+			border-color: color-mix(in srgb, var(--badge-c) 42%, var(--line));
+			color: color-mix(in srgb, var(--badge-c) 38%, var(--ink));
+		}
+
+		:global(:root:not([data-theme='light'])) .tech-badge--branded .tech-badge__icon {
+			color: color-mix(in srgb, var(--badge-c) 88%, white);
+		}
+
+		:global(:root:not([data-theme='light'])) .tech-badge--branded:hover {
+			background: color-mix(in srgb, var(--badge-c) 22%, var(--surface-2));
+			border-color: color-mix(in srgb, var(--badge-c) 82%, var(--line));
+			color: #ffffff;
+			box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--badge-c) 48%, transparent);
+		}
+
+		:global(:root:not([data-theme='light'])) .tech-badge--branded:hover .tech-badge__icon {
+			color: color-mix(in srgb, var(--badge-c) 96%, white);
+		}
+	}
+
+	@media print {
+		.tech-badge,
+		.tech-badge--branded {
+			background: #ffffff !important;
+			border-color: #bbbbbb !important;
+			color: #000000 !important;
+			box-shadow: none !important;
+			transform: none !important;
+		}
+
+		.tech-badge__icon,
+		.tech-badge__dot {
+			color: #000000 !important;
+		}
+	}
+</style>

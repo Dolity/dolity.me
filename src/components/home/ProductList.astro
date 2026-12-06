@@ -6,6 +6,7 @@
  * product mark and top tech tags so the home page carries real proof at a glance.
  */
 import Prompt from '../ui/Prompt.astro';
+import TechStackRow from '../products/TechStackRow.astro';
 import { getProductsSorted } from '../../data/products-catalog';
 import { hrefForLocale, t, toLocale } from '../../i18n';
 
@@ -58,13 +59,7 @@ const products = getProductsSorted();
 							</span>
 						</div>
 
-						<div class="flex flex-wrap gap-1.5">
-							{p.tech.slice(0, 4).map((tech) => (
-								<span class="rounded-md border border-line bg-surface px-2 py-0.5 font-mono text-xs text-muted">
-									{tech.label}
-								</span>
-							))}
-						</div>
+						<TechStackRow items={p.tech.slice(0, p.homeTechCount ?? 5)} />
 					</div>
 
 					{p.prodUrl && (
