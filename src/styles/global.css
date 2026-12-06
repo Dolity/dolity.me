@@ -165,20 +165,6 @@ body {
 	animation-delay: calc(var(--i, 0) * 90ms);
 }
 
-.status-dot {
-	animation: status-pulse 2.4s ease-in-out infinite;
-}
-
-@keyframes status-pulse {
-	0%,
-	100% {
-		opacity: 1;
-	}
-	50% {
-		opacity: 0.4;
-	}
-}
-
 @keyframes boot-in {
 	from {
 		opacity: 0;
@@ -254,10 +240,6 @@ body {
 	}
 
 	.boot > * {
-		animation: none;
-	}
-
-	.status-dot {
 		animation: none;
 	}
 }
