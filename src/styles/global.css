@@ -104,6 +104,8 @@
 --------------------------------------------------------------------------- */
 html {
 	scroll-behavior: smooth;
+	scrollbar-color: var(--line) transparent;
+	scrollbar-width: thin;
 }
 
 body {
@@ -202,7 +204,7 @@ body {
 	@apply size-[78%] object-contain;
 }
 .brand-lockup--header .brand-lockup__text {
-	@apply text-[0.9375rem] sm:text-base;
+	@apply text-sm sm:text-base;
 }
 
 .brand-lockup--footer .brand-mark {
@@ -266,8 +268,8 @@ body {
 	}
 
 	body {
-		background: #fff;
-		color: #000;
+		background: var(--bg);
+		color: var(--ink);
 		font-size: 10.5pt;
 	}
 
@@ -290,12 +292,12 @@ body {
 	[data-print='expand-link']::after {
 		content: ' (' attr(href) ')';
 		font-size: 9pt;
-		color: #444;
+		color: var(--muted);
 		word-break: break-all;
 	}
 
 	a {
 		text-decoration: none;
-		color: #000;
+		color: var(--ink);
 	}
 }

@@ -20,7 +20,7 @@ const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t(loc, 'sup
 	</Panel>
 
 	<div class="grid gap-6 sm:grid-cols-2">
-		<section class="rounded-lg border border-line bg-surface p-6">
+		<Panel label={`dolity ~/${loc}/support/coffee`}>
 			<h2 class="font-semibold text-ink">{t(loc, 'support.bmc.title')}</h2>
 			<p class="mt-2 text-sm leading-relaxed text-muted">{t(loc, 'support.bmc.desc')}</p>
 			<div class="mt-5">
@@ -41,16 +41,16 @@ const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t(loc, 'sup
 					class="mt-2 size-40 rounded-md border border-line bg-white p-2"
 				/>
 			</figure>
-		</section>
+		</Panel>
 
-		<section class="rounded-lg border border-line bg-surface p-6">
+		<Panel label={`dolity ~/${loc}/support/email`}>
 			<h2 class="font-semibold text-ink">{t(loc, 'support.email.title')}</h2>
 			<p class="mt-2 text-sm leading-relaxed text-muted">{t(loc, 'support.email.desc')}</p>
 			<p class="mt-4 font-mono text-sm text-ink">{CONTACT_EMAIL}</p>
 			<div class="mt-5">
 				<Button href={mailto}>{t(loc, 'support.email.cta')}</Button>
 			</div>
-		</section>
+		</Panel>
 	</div>
 
 	<NextSteps sections={['home', 'products', 'resume', 'about']} />

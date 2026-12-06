@@ -8,5 +8,5 @@ Most of my time goes into making what already exists steadier, rather than addin
 Outside work I am rebuilding dolity.me from scratch — new design, a lot of old code deleted,
 and every sentence rewritten so it sounds like a person instead of a brochure.
 
-Hanbo and Yorbo are both still running. Lately that has meant fixing what people report
+Hanbo is still running. Lately that has meant refining the stack and fixing what people report
 rather than shipping anything new.

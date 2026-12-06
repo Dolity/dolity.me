@@ -50,7 +50,7 @@ const items = [
 			/>
 			<button
 				type="submit"
-				class="rounded border border-line px-1.5 py-0.5 font-mono text-[0.6875rem] text-muted"
+				class="rounded-md border border-line px-1.5 py-0.5 font-mono text-xs text-muted"
 				aria-label={t(loc, 'nav.close')}>Esc</button
 			>
 		</div>
@@ -62,7 +62,7 @@ const items = [
 				<li data-palette-item data-label={item.label.toLowerCase()} data-hint={item.hint}>
 					<a
 						href={item.href}
-						class="flex items-baseline gap-3 rounded px-2 py-2 text-sm hover:bg-surface-2 aria-[current=true]:bg-surface-2"
+						class="flex items-baseline gap-3 rounded-md px-2 py-2 text-sm hover:bg-surface-2 aria-[current=true]:bg-surface-2"
 						data-ga-event="select_content"
 						data-ga-params={JSON.stringify({
 							content_type: item.gaType,
@@ -86,7 +86,7 @@ const items = [
 		{t(loc, 'palette.empty')}
 	</p>
 
-	<p class="border-t border-line px-4 py-2 font-mono text-[0.6875rem] text-muted">
+	<p class="border-t border-line px-4 py-2 font-mono text-xs text-muted">
 		{t(loc, 'palette.hint')}
 	</p>
 </dialog>

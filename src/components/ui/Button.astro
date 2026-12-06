@@ -4,23 +4,27 @@
  * view; everything else is `ghost`.
  */
 interface Props {
-	href: string;
+	href?: string;
+	type?: 'button' | 'submit' | 'reset';
 	variant?: 'primary' | 'ghost';
 	external?: boolean;
 	gaEvent?: string;
 	gaParams?: Record<string, string | number | boolean>;
 	'aria-label'?: string;
 	class?: string;
+	[key: `data-${string}`]: string | undefined;
 }
 
 const {
 	href,
+	type = 'button',
 	variant = 'ghost',
 	external = false,
 	gaEvent,
 	gaParams,
 	'aria-label': ariaLabel,
 	class: className,
+	...rest
 } = Astro.props;
 
 const base =
@@ -31,16 +35,32 @@ const styles =
 		: 'border-line bg-surface text-ink hover:border-accent hover:text-accent';
 ---
 
-<a
-	href={href}
-	class:list={[base, styles, className]}
-	aria-label={ariaLabel}
-	data-ga-event={gaEvent}
-	data-ga-params={gaParams ? JSON.stringify(gaParams) : undefined}
-	target={external ? '_blank' : undefined}
-	rel={external ? 'noopener noreferrer' : undefined}
-	data-print={external ? 'expand-link' : undefined}
->
-	<slot />
-	{external && <span class="font-mono text-xs opacity-70" aria-hidden="true">↗</span>}
-</a>
+{
+	href ? (
+		<a
+			href={href}
+			class:list={[base, styles, className]}
+			aria-label={ariaLabel}
+			data-ga-event={gaEvent}
+			data-ga-params={gaParams ? JSON.stringify(gaParams) : undefined}
+			target={external ? '_blank' : undefined}
+			rel={external ? 'noopener noreferrer' : undefined}
+			data-print={external ? 'expand-link' : undefined}
+			{...rest}
+		>
+			<slot />
+			{external && <span class="font-mono text-xs opacity-70" aria-hidden="true">↗</span>}
+		</a>
+	) : (
+		<button
+			type={type}
+			class:list={[base, styles, className]}
+			aria-label={ariaLabel}
+			data-ga-event={gaEvent}
+			data-ga-params={gaParams ? JSON.stringify(gaParams) : undefined}
+			{...rest}
+		>
+			<slot />
+		</button>
+	)
+}

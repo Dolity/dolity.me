@@ -6,6 +6,7 @@
  * The default state is set in BaseLayout's inline head script, before gtag
  * loads — this component only records the visitor's answer.
  */
+import Button from '../ui/Button.astro';
 import SiteContainer from './SiteContainer.astro';
 import { t, toLocale } from '../../i18n';
 
@@ -23,20 +24,12 @@ const loc = toLocale(Astro.currentLocale);
 	<SiteContainer class="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
 		<p class="text-sm text-muted">{t(loc, 'consent.text')}</p>
 		<div class="flex shrink-0 gap-2">
-			<button
-				type="button"
-				data-consent="denied"
-				class="rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-medium text-ink transition-colors duration-150 hover:border-accent hover:text-accent"
-			>
+			<Button type="button" data-consent="denied">
 				{t(loc, 'consent.reject')}
-			</button>
-			<button
-				type="button"
-				data-consent="granted"
-				class="rounded-md border border-accent bg-accent px-3 py-1.5 text-sm font-medium text-accent-ink transition-opacity duration-150 hover:opacity-90"
-			>
+			</Button>
+			<Button type="button" variant="primary" data-consent="granted">
 				{t(loc, 'consent.accept')}
-			</button>
+			</Button>
 		</div>
 	</SiteContainer>
 </div>

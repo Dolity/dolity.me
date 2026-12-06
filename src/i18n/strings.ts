@@ -123,7 +123,7 @@ const th = {
 	// Products
 	'products.title': 'ผลงาน',
 	'products.lead':
-		'ผลงานทั้งหมดของ Dolity — Yorbo (ย่อลิงก์), Hanbo (หารบิล), Phiboon Tour และตัวเว็บนี้เอง พร้อมรายละเอียดว่าแต่ละตัวทำอะไรและใช้อะไรสร้าง',
+		'ผลงานทั้งหมดของ Dolity — Hanbo (หารบ่), Phiboon Tour และตัวเว็บนี้เอง พร้อมรายละเอียดว่าแต่ละตัวทำอะไรและใช้อะไรสร้าง',
 	'products.heading': 'ของที่เปิดใช้จริงแล้ว',
 	'products.sectionLead': 'เรียงตามตัวที่ผมลงแรงกับมันมากที่สุดตอนนี้',
 	'products.highlights': 'ทำอะไรได้บ้าง',
@@ -276,7 +276,7 @@ const en: Record<keyof typeof th, string> = {
 
 	'products.title': 'Work',
 	'products.lead':
-		'Everything Dolity runs — Yorbo (short links), Hanbo (bill splitting), Phiboon Tour, and this site — with what each one does and what it is built from.',
+		'Everything Dolity runs — Hanbo (bill splitting), Phiboon Tour, and this site — with what each one does and what it is built from.',
 	'products.heading': 'Live and in use',
 	'products.sectionLead': 'Ordered by how much of my attention each one has right now.',
 	'products.highlights': 'What it does',

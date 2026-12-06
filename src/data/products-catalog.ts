@@ -7,7 +7,6 @@ import {
 	FAVICON_PNG_96,
 	HANBO_LOGO_SRC,
 	PHIBOON_TOUR_LOGO_SRC,
-	YORBO_LOGO_SRC,
 } from '../constants/site-assets';
 import type { TechIconSlug } from './tech-icons';
 import type { Locale } from '../i18n/path-utils';
@@ -23,7 +22,7 @@ export type ProductCatalogItem = {
 	slug: string;
 	order: number;
 	prodUrl: string | null;
-	/** Public path e.g. `/yorbo-logo.png` */
+	/** Public path e.g. `/hanbo-logo.png` */
 	logoSrc?: string;
 	period: Record<Locale, string>;
 	badge: Record<Locale, string>;
@@ -35,94 +34,56 @@ export type ProductCatalogItem = {
 
 const catalog: ProductCatalogItem[] = [
 	{
-		id: 'yorbo',
-		order: 1,
-		prodUrl: 'https://shorturl.dolity.me/',
-		slug: 'url-shortener',
-		logoSrc: YORBO_LOGO_SRC,
-		period: { th: 'เม.ย. 2568 – ปัจจุบัน', en: 'Apr 2025 – Present' },
-		badge: { th: 'Product', en: 'Product' },
-		title: { th: 'Yorbo — ย่อลิงก์ & QR', en: 'Yorbo — short links & QR' },
-		summary: {
-			th: 'บริการย่อลิงก์สมัยใหม่ สร้างลิงก์สั้น QR โค้ด วิเคราะห์การคลิก และแดชบอร์ดจัดการลิงก์ (ไทย/อังกฤษ) บนโดเมน shorturl.dolity.me',
-			en: 'A modern URL shortener: short links, QR codes, click analytics, and a localized dashboard—hosted at shorturl.dolity.me.',
-		},
-		highlights: {
-			th: [
-				'สร้างลิงก์สั้น โค้ดกำหนดเองได้ เรียกใช้รีไดเร็กต์ระดับรูท',
-				'สร้าง QR แบบฟรี (static/trackable) ปรับสี ขนาด โลโก้กลาง',
-				'แดชบอร์ด analytics ช่วงวันที่ กราฟ KPI อุปกรณ์/ช่องทาง',
-				'หน้า preview ก่อนไปปลายทาง จัดการประวัติ ค้นหา เรียงลำดับ',
-				'Deploy บน Cloudflare Workers + D1 (Drizzle)',
-			],
-			en: [
-				'Short links with optional custom codes; root-level redirects.',
-				'Free QR generation (trackable options), styling and logo support.',
-				'Analytics dashboard with ranges, KPI cards, device/channel breakdowns.',
-				'Safety preview pages, searchable/sortable link history.',
-				'Shipped on Cloudflare Workers + D1 with Drizzle ORM.',
-			],
-		},
-		tech: [
-			{ slug: 'nextdotjs', label: 'Next.js' },
-			{ slug: 'react', label: 'React' },
-			{ slug: 'typescript', label: 'TypeScript' },
-			{ slug: 'tailwindcss', label: 'Tailwind CSS' },
-			{ slug: 'radixui', label: 'Radix UI' },
-			{ slug: 'drizzle', label: 'Drizzle ORM' },
-			{ slug: 'cloudflare', label: 'Cloudflare' },
-			{ slug: 'sqlite', label: 'SQLite / D1' },
-			{ label: 'Recharts' },
-			{ label: 'next-intl' },
-		],
-	},
-	{
 		id: 'hanbo',
-		order: 2,
-		prodUrl: 'https://bill.dolity.me/',
+		order: 1,
+		prodUrl: 'https://hanbo.dolity.me/',
 		slug: 'billing',
 		logoSrc: HANBO_LOGO_SRC,
 		period: { th: 'ก.ย. 2568 – ปัจจุบัน', en: 'Sep 2025 – Present' },
 		badge: { th: 'Product', en: 'Product' },
-		title: { th: 'Hanbo — หารบิล', en: 'Hanbo — bill splitter' },
+		title: { th: 'Hanbo — หารบ่', en: 'Hanbo — bill splitter' },
 		summary: {
-			th: 'แอปหารบิลบนเว็บ: สแกนใบเสร็จ (OCR) สร้าง QR PromptPay แจ้งเตือน FCM รองรับ Service Charge / VAT โฮสต์ที่ bill.dolity.me',
-			en: 'Split bills on the web: receipt OCR, PromptPay QR, FCM reminders, optional service charge/VAT—hosted at bill.dolity.me.',
+			th: 'แอปหารบิลบนเว็บ (หารบ่): สแกนใบเสร็จด้วย Gemini OCR สร้าง QR PromptPay แจ้งเตือนผ่าน Web Push รองรับ Service Charge / VAT โฮสต์ที่ hanbo.dolity.me',
+			en: 'Split bills on the web (Hanbo): Gemini receipt OCR, PromptPay QR, Web Push reminders, optional service charge/VAT—hosted at hanbo.dolity.me.',
 		},
 		highlights: {
 			th: [
-				'สร้างบิลหน้าเดียว รายการสมาชิก แยกค่าแต่ละรายการ',
-				'ถ่าย/อัปโหลดใบเสร็จ → Gemini ดึงรายการอัตโนมัติ',
-				'สรุปยอดและ QR PromptPay ต่อคน ติดตามจ่าย/ยังไม่จ่าย',
-				'แจ้งเตือนแบบ push (Firebase FCM) ภาษาไทย/อังกฤษ',
-				'Nuxt 4 + D1 + Drizzle + deploy Cloudflare',
+				'สร้างบิลและแยกค่าใช้จ่ายรายคน จัดการสถานะด้วย Pinia + Pinia Colada',
+				'ถ่ายหรืออัปโหลดใบเสร็จ → Gemini (@google/genai) ดึงรายการอัตโนมัติ',
+				'สรุปยอดและสร้าง QR PromptPay ต่อคน (uqr) ติดตามจ่าย/ยังไม่จ่าย',
+				'ระบบยืนยันตัวตน Better Auth + แจ้งเตือน Web Push + OG Image แบบไดนามิก',
+				'Nuxt 4 + Vue 3.5 + Drizzle ORM บน Cloudflare Workers พร้อมชุดทดสอบ Vitest & Playwright',
 			],
 			en: [
-				'Single-page bills with line items and member splits.',
-				'Receipt photo → Gemini OCR for line extraction.',
-				'Per-person settlement + PromptPay QR; paid/unpaid tracking.',
-				'FCM push reminders with Thai/English locales.',
-				'Nuxt 4, Drizzle on D1, Cloudflare Workers/Pages.',
+				'Per-item bill splitting with Pinia + Pinia Colada state and caching.',
+				'Receipt upload → Gemini (@google/genai) OCR for automatic line extraction.',
+				'Per-person settlement + PromptPay QR (uqr) with paid/unpaid tracking.',
+				'Better Auth authentication, Web Push notifications, and dynamic OG images.',
+				'Built on Nuxt 4, Vue 3.5, Drizzle ORM, Cloudflare Workers, tested with Vitest & Playwright.',
 			],
 		},
 		tech: [
 			{ slug: 'nuxt', label: 'Nuxt 4' },
-			{ slug: 'vuedotjs', label: 'Vue.js' },
+			{ slug: 'vuedotjs', label: 'Vue 3' },
 			{ slug: 'typescript', label: 'TypeScript' },
 			{ slug: 'tailwindcss', label: 'Tailwind CSS' },
-			{ slug: 'daisyui', label: 'daisyUI' },
-			{ slug: 'bun', label: 'Bun' },
+			{ slug: 'pinia', label: 'Pinia / Colada' },
+			{ slug: 'betterauth', label: 'Better Auth' },
 			{ slug: 'drizzle', label: 'Drizzle ORM' },
 			{ slug: 'cloudflare', label: 'Cloudflare' },
-			{ slug: 'firebase', label: 'Firebase (FCM)' },
-			{ slug: 'pinia', label: 'Pinia' },
-			{ slug: 'googlegemini', label: 'Gemini (OCR)' },
+			{ slug: 'googlegemini', label: 'Gemini (@google/genai)' },
+			{ slug: 'zod', label: 'Zod 4' },
+			{ slug: 'vitest', label: 'Vitest' },
+			{ label: 'Playwright' },
+			{ label: 'Web Push' },
+			{ label: 'uqr' },
+			{ label: 'Takumi OG' },
 		],
 	},
 	{
 		id: 'phiboontour',
 		slug: 'phiboon-tour',
-		order: 3,
+		order: 2,
 		prodUrl: 'https://phiboontour.com/',
 		logoSrc: PHIBOON_TOUR_LOGO_SRC,
 		period: { th: 'ธ.ค. 2568 – ปัจจุบัน', en: 'Dec 2025 – Present' },
@@ -159,7 +120,7 @@ const catalog: ProductCatalogItem[] = [
 	{
 		id: 'dolity',
 		slug: 'dolity',
-		order: 4,
+		order: 3,
 		prodUrl: 'https://dolity.me',
 		logoSrc: FAVICON_PNG_96,
 		period: { th: 'พ.ค. 2569 – ปัจจุบัน', en: 'May 2026 – Present' },

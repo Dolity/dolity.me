@@ -80,8 +80,8 @@ export const workbench: WorkbenchGroup[] = [
 				name: 'Cloudflare Workers',
 				url: 'https://workers.cloudflare.com/',
 				note: {
-					th: 'เว็บนี้กับ Yorbo อยู่บนนี้ พร้อม D1 เป็นฐานข้อมูล',
-					en: 'This site and Yorbo, with D1 as the database.',
+					th: 'เว็บนี้กับ Hanbo (หารบ่) อยู่บนนี้ พร้อม D1 เป็นฐานข้อมูล',
+					en: 'This site and Hanbo, with D1 as the database.',
 				},
 			},
 			{

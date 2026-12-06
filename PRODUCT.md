@@ -17,7 +17,7 @@ web
 
 ## Positioning
 
-A personal engineering portfolio and resume first, backed by live, self-hosted web applications on subdomains (`shorturl.dolity.me`, `bill.dolity.me`, etc.) that visitors can open and try immediately as proof of work—rather than static mockups or a multi-person studio brand.
+A personal engineering portfolio and resume first, backed by live, self-hosted web applications on subdomains (`hanbo.dolity.me`, etc.) that visitors can open and try immediately as proof of work—rather than static mockups or a multi-person studio brand.
 
 ## Operating Context
 
@@ -43,7 +43,7 @@ A personal engineering portfolio and resume first, backed by live, self-hosted w
 ## Evidence on Hand
 
 - **Resume content:** `src/content/{experience,education,certifications}/{th,en}/*.md` (Woxa Group, AlphaMetrics, Mahasarakham University, and 4 certifications).
-- **Live products catalog:** `src/data/products-catalog.ts` (Yorbo at `shorturl.dolity.me`, Hanbo at `bill.dolity.me`, Phiboon Tour, and Dolity itself) with logos in `public/`.
+- **Live products catalog:** `src/data/products-catalog.ts` (Hanbo at `hanbo.dolity.me`, Phiboon Tour, and Dolity itself) with logos in `public/`.
 - **Personal assets:** `public/profile_dlt_dev.png`, `public/dolity-brand-no-bg.png`, `public/qr-bmc.png`.
 - **Absences:** No fabricated testimonials, client logos, user counts, or studio team claims.
 

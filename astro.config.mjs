@@ -57,7 +57,6 @@ export default defineConfig({
 		'/now': '/th/now',
 		'/products': '/th/products',
 		'/products/billing': '/th/products/billing',
-		'/products/url-shortener': '/th/products/url-shortener',
 		'/products/phiboon-tour': '/th/products/phiboon-tour',
 		'/products/dolity': '/th/products/dolity',
 	},

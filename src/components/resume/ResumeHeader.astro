@@ -70,15 +70,15 @@ const loc = toLocale(Astro.currentLocale);
 			>
 				{t(loc, 'resume.emailCta')}
 			</Button>
-			<button
+			<Button
 				type="button"
-				data-print-resume
-				data-ga-event="resume_print"
-				class="inline-flex items-center gap-2 rounded-md border border-accent bg-accent px-3.5 py-2 text-sm font-medium text-accent-ink transition-opacity duration-150 hover:opacity-90"
+				variant="primary"
+				data-print-resume=""
+				gaEvent="resume_print"
 				aria-label={t(loc, 'resume.printAria')}
 			>
 				{t(loc, 'resume.print')}
-			</button>
+			</Button>
 		</div>
 
 		{/* Links are stripped of their href on paper, so print them out longhand. */}

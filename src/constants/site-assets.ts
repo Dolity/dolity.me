@@ -8,7 +8,6 @@ export const SUPPORT_QR_SRC = '/qr-bmc.png';
 export const SITE_WORDMARK_SUFFIX = 'olity';
 
 /** Product / project marks (public/) */
-export const YORBO_LOGO_SRC = '/yorbo-logo.png';
 export const HANBO_LOGO_SRC = '/hanbo-logo.png';
 export const PHIBOON_TOUR_LOGO_SRC = '/phiboon-tour-logo.png';
 
